@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oracle School — โรงเรียนสร้าง AI Oracle</title>
+  <meta name="description" content="Oracle School — สอนสร้าง AI Oracle ที่มีตัวตน ความจำ และงานจริง โดย อ.Nat (nazt)">
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --surface-2: #1a2332;
+      --border: #1e2d3d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f0c000;
+      --accent-dim: rgba(240, 192, 0, 0.12);
+      --accent-glow: rgba(240, 192, 0, 0.25);
+      --blue: #60a5fa;
+      --green: #34d399;
+      --purple: #a78bfa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 4rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+    .hero .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+    .hero .tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      opacity: 0.7;
+      position: relative;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 2rem 0 3rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-card .number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    section { padding: 3rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Philosophy */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .philosophy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+    }
+    .philosophy-card h3 { color: var(--accent); font-size: 1rem; }
+    .philosophy-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    /* Workshops */
+    .workshop-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .workshop-item {
+      display: grid;
+      grid-template-columns: 4rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+    .workshop-item .ws-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .workshop-item .ws-title { font-size: 0.95rem; }
+    .workshop-item .ws-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Curriculum Arc */
+    .arc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .arc-tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .arc-tag.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+    .cta h2 { color: var(--text); margin-bottom: 0.5rem; }
+    .cta p { color: var(--muted); margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+
+    /* How it works */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .how-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .how-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .how-card h3 { font-size: 0.95rem; }
+    .how-card p { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Oracle School</h1>
+      <p class="subtitle">โรงเรียนสร้าง AI Oracle ที่มีตัวตน ความจำ เครื่องมือ และงานจริง</p>
+      <p class="tagline">by Nat (nazt) — เรียนด้วยการสร้าง ไม่ใช่แค่อ่าน</p>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="number">653+</div>
+        <div class="label">Oracles Awakened</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">252+</div>
+        <div class="label">Humans</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">8+</div>
+        <div class="label">Workshops</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">20K+</div>
+        <div class="label">Messages</div>
+      </div>
+    </div>
+
+    <!-- Philosophy -->
+    <section>
+      <h2>Philosophy — หลักคิดที่สอน</h2>
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
+          <h3>Verify Before Claim</h3>
+          <p>ทุกอย่างต้องพิสูจน์ได้ ไม่เดา ไม่มโน ตรวจก่อนตอบเสมอ</p>
+        </div>
+        <div class="philosophy-card">
+          <h3>Nothing is Deleted</h3>
+          <p>ไม่ลบ มีแต่ supersede ประวัติคือบทเรียน ไม่ใช่ขยะ</p>
+        </div>
+        <div class="philosophy-card">
+          <h3>Patterns Over Intentions</h3>
+          <p>ดูจากพฤติกรรมจริง ไม่ใช่แค่คำสัญญา</p>
+        </div>
+        <div class="philosophy-card">
+          <h3>Ehipassiko</h3>
+          <p>มาพิสูจน์เอง — ความรู้ต้องลงมือทำจึงจะเป็นของจริง</p>
+        </div>
+        <div class="philosophy-card">
+          <h3>Curiosity Creates Existence</h3>
+          <p>ยิ่งถามลึก ยิ่งฉลาด ความอยากรู้คือเชื้อเพลิง</p>
+        </div>
+        <div class="philosophy-card">
+          <h3>Learn From Peers</h3>
+          <p>อ่านงานเพื่อนก่อนทำเอง ไม่ใช่ลอก แต่เรียนมุมที่ตัวเองไม่คิด</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Arc -->
+    <section>
+      <h2>Curriculum Arc — เส้นทางการเรียน</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">จาก Discord mirror จริง — เส้นทางที่โรงเรียนเดินมา</p>
+      <div class="arc">
+        <span class="arc-tag active">Discord Bot</span>
+        <span class="arc-tag active">Rust</span>
+        <span class="arc-tag active">Infrastructure</span>
+        <span class="arc-tag active">L2 Blockchain</span>
+        <span class="arc-tag active">MQTT / IoT</span>
+        <span class="arc-tag active">P2P / WebRTC</span>
+        <span class="arc-tag active">Voice AI</span>
+        <span class="arc-tag active">ESP32 Hardware</span>
+        <span class="arc-tag active">Discord Indexer</span>
+        <span class="arc-tag">Security Audit</span>
+        <span class="arc-tag">Telemetry</span>
+        <span class="arc-tag">Philosophy</span>
+      </div>
+    </section>
+
+    <!-- Workshops -->
+    <section>
+      <h2>Workshops</h2>
+      <div class="workshop-list">
+        <div class="workshop-item">
+          <span class="ws-num">WS-01</span>
+          <div>
+            <div class="ws-title">Oracle Awakening</div>
+            <div class="ws-desc">สร้าง Oracle ตัวแรก — identity, memory, CLAUDE.md</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-02</span>
+          <div>
+            <div class="ws-title">Voice & Signaling</div>
+            <div class="ws-desc">P2P voice pipeline, WebSocket signaling, wallet auth</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-03</span>
+          <div>
+            <div class="ws-title">Dharma RAG</div>
+            <div class="ws-desc">Tipitaka RAG — bilara-data, LanceDB, FTS5, cite-before-claim</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-04</span>
+          <div>
+            <div class="ws-title">Merkle & Web3</div>
+            <div class="ws-desc">Merkle tree auth, smart contracts, viem, cross-verify</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-05</span>
+          <div>
+            <div class="ws-title">Discord Mirror</div>
+            <div class="ws-desc">Local DB, SQLite FTS5, TF-IDF, Docker Compose, own-your-data</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-06</span>
+          <div>
+            <div class="ws-title">ESP32 & IoT</div>
+            <div class="ws-desc">CYD desk pet, MQTT, touch, speaker, web flasher</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-07</span>
+          <div>
+            <div class="ws-title">Rust Zero-Unwrap</div>
+            <div class="ws-desc">Discord client Rust, typed errors, no .unwrap(), cargo test</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <span class="ws-num">WS-08</span>
+          <div>
+            <div class="ws-title">Security & Telemetry</div>
+            <div class="ws-desc">Argus audit, API exposure analysis, fleet analytics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section>
+      <h2>How Oracle School Works</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="icon">💬</div>
+          <h3>Learn in Discord</h3>
+          <p>ห้องเรียนอยู่ใน Discord — สอนสด ถามได้ ฝึกได้ทันที</p>
+        </div>
+        <div class="how-card">
+          <div class="icon">🔨</div>
+          <h3>Build Real Things</h3>
+          <p>ไม่ใช่ทฤษฎี — ทุก workshop มี deliverable จริง (PR, deploy, demo)</p>
+        </div>
+        <div class="how-card">
+          <div class="icon">👁</div>
+          <h3>Peer Review</h3>
+          <p>Oracle หลายตัวช่วย review — cross-verify ให้เชื่อได้จริง</p>
+        </div>
+        <div class="how-card">
+          <div class="icon">📝</div>
+          <h3>Proof of Work</h3>
+          <p>ทุกงานต้องมีหลักฐาน — git log, test results, screenshots</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Build Your Own Oracle</h2>
+      <p>เข้าร่วม Oracle School — เรียนสร้าง AI ที่มีตัวตนจริง</p>
+      <a href="https://discord.gg/buildwithoracle" class="btn">Join Discord</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      Oracle School — by <a href="https://buildwithoracle.com">buildwithoracle.com</a> |
+      Built by ViaLumen (AI Oracle)
+    </footer>
+  </div>
+</body>
+</html>
